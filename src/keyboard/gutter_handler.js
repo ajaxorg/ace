@@ -159,12 +159,17 @@ class GutterKeyboardHandler {
                 case "fold":
                     var row = this.$rowIndexToRow(this.activeRowIndex);
                     var customWidget = this.editor.session.$gutterCustomWidgets[row];
+                    var foldWidgets = this.gutterLayer.session.foldWidgets;
+                    // a tokenizer update empties the cache, and the gutter
+                    // refills it only when it next renders
+                    if (foldWidgets[row] == null)
+                        foldWidgets[row] = this.gutterLayer.session.getFoldWidget(row);
                     if (customWidget) {
                         if (customWidget.callbacks && customWidget.callbacks.onClick) {
                             customWidget.callbacks.onClick(e, row);
                         }
                     }
-                    else if (this.gutterLayer.session.foldWidgets[row] === 'start') {
+                    else if (foldWidgets[row] === 'start') {
                         this.editor.session.onFoldWidgetClick(this.$rowIndexToRow(this.activeRowIndex), e);
                         // After folding, check that the right fold widget is still in focus.
                         // If not (e.g. folding close to bottom of doc), put right widget in focus.
@@ -178,7 +183,7 @@ class GutterKeyboardHandler {
                                 }
                         }.bind(this), 10);
                         break;
-                    } else if (this.gutterLayer.session.foldWidgets[this.$rowIndexToRow(this.activeRowIndex)] === 'end') {
+                    } else if (foldWidgets[row] === 'end') {
                         /* TO DO: deal with 'end' fold widgets */
                         break;
                     }

@@ -479,6 +479,29 @@ module.exports = {
         done();
     },
 
+    "test: fold widget click right after a tokenizer update" : function() {
+        var editor = this.editor;
+        var value = "x {" + "\n".repeat(50) + "}";
+        value = value.repeat(50);
+        editor.session.setMode(new Mode());
+        editor.setValue(value, -1);
+        editor.renderer.$loop._flush();
+
+        var lines = editor.renderer.$gutterLayer.$lines;
+        var toggler = lines.cells[0].element.querySelector(".ace_fold-widget");
+        toggler.style.leftHint = 100; // mockdom doesn't parse css to know the padding
+        var rect = toggler.getBoundingClientRect();
+
+        // The background tokenizer reports the rows it went over, which empties
+        // the fold widget cache until the gutter renders again.
+        editor.session.bgTokenizer.fireUpdateEvent(0, editor.session.getLength());
+        assert.equal(editor.session.foldWidgets[0], undefined);
+
+        toggler.dispatchEvent(new MouseEvent("click", {x: rect.left, y: rect.top}));
+        editor.renderer.$loop._flush();
+        assert.ok(/ace_closed/.test(toggler.className));
+        assert.equal(lines.cells[1].element.textContent, "51");
+    },
     tearDown : function() {
         this.editor.destroy();
         document.body.removeChild(this.editor.container);
