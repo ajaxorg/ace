@@ -70,6 +70,41 @@ module.exports = {
 
         done();
     },
+    "test: keyboard code folding: right after a tokenizer update" : async function(done) {
+        var editor = this.editor;
+        var value = "x {" + "\n".repeat(50) + "}\n";
+        value = value.repeat(50);
+        editor.session.setMode(new Mode());
+        editor.setValue(value, -1);
+        editor.setOption("enableKeyboardAccessibility", true);
+        editor.renderer.$loop._flush();
+
+        var lines = editor.renderer.$gutterLayer.$lines;
+        var toggler = lines.cells[0].element.querySelector(".ace_fold-widget");
+
+        // Set focus to the gutter div, then to the fold widget.
+        editor.renderer.$gutter.focus();
+        user.type("Enter");
+
+        await lang.sleep(20);
+        assert.equal(document.activeElement, lines.cells[0].element.childNodes[1]);
+
+        // The background tokenizer reports the rows it went over, which empties
+        // the fold widget cache until the gutter renders again.
+        editor.session.bgTokenizer.fireUpdateEvent(0, editor.session.getLength());
+        assert.equal(editor.session.foldWidgets[0], undefined);
+
+        // Click the fold widget.
+        user.type("Enter");
+
+        await lang.sleep(20);
+        // Check that code is folded.
+        editor.renderer.$loop._flush();
+        assert.ok(/ace_closed/.test(toggler.className));
+        assert.equal(lines.cells[1].element.textContent, "52");
+
+        done();
+    },
     "test: keyboard code folding: multiple folds" : async function(done) {
         var editor = this.editor;
         var value = "\n x {" + "\n".repeat(5) + "}\n";

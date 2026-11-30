@@ -34,8 +34,14 @@ class FoldHandler {
             if (gutterRegion == "foldWidgets") {
                 var row = e.getDocumentPosition().row;
                 var session = editor.session;
-                if (session.foldWidgets && session.foldWidgets[row])
-                    editor.session.onFoldWidgetClick(row, e);
+                if (session.foldWidgets) {
+                    // a tokenizer update empties the cache, and the gutter
+                    // refills it only when it next renders
+                    if (session.foldWidgets[row] == null)
+                        session.foldWidgets[row] = session.getFoldWidget(row);
+                    if (session.foldWidgets[row])
+                        session.onFoldWidgetClick(row, e);
+                }
                 if (!editor.isFocused())
                     editor.focus();
                 e.stop();
