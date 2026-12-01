@@ -22,11 +22,11 @@ jobs:
         node-version: [22.x]
 
     steps:
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
     - name: Fetch the master branch
       run: git fetch origin HEAD:refs/remotes/origin/HEAD --depth 1
     - name: Use Node.js ${{ matrix.node-version }}
-      uses: actions/setup-node@v1
+      uses: actions/setup-node@v7
       with:
         node-version: ${{ matrix.node-version }}
     - run: npm i
@@ -62,10 +62,10 @@ jobs:
         set -x;
         ./tool/test-npm-package.sh
     # upload to codecov
-    - uses: codecov/codecov-action@v3
+    - uses: codecov/codecov-action@v7
       with:
         token: d8edca4b-8e97-41e5-b54e-34c7cf3b2d47
-        file: ./coverage/coverage.json
+        files: ./coverage/coverage.json
         flags: unittests
         name: codecov-umbrella
         fail_ci_if_error: true
