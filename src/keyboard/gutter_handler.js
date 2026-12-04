@@ -52,7 +52,10 @@ class GutterKeyboardHandler {
             setTimeout(
                 /** @this {GutterKeyboardHandler} */
                 function () {
-                    var index = this.$rowToRowIndex(this.gutterLayer.$cursorCell.row);
+                    // The gutter layer only tracks the cursor's cell while highlightGutterLine is
+                    // enabled, so find the cursor's gutter row (the first row of its fold line)
+                    // from the session instead.
+                    var index = this.$rowToRowIndex(this.editor.session.getRowFoldStart(row));
                     var nearestFoldLaneWidgetIndex = this.$findNearestFoldLaneWidget(index);
                     var nearestAnnotationIndex = this.$findNearestAnnotation(index);
 
