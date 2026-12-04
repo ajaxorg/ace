@@ -119,6 +119,62 @@ module.exports = {
 
         done();
     },
+    "test: keyboard code folding: without gutter line highlight" : async function(done) {
+        var editor = this.editor;
+        var value = "x {" + "\n".repeat(5) + "}\n";
+        value = value.repeat(5);
+        editor.session.setMode(new Mode());
+        editor.setValue(value, -1);
+        editor.setOption("enableKeyboardAccessibility", true);
+        editor.setHighlightGutterLine(false);
+        editor.moveCursorTo(7, 0);
+        editor.renderer.$loop._flush();
+
+        var lines = editor.renderer.$gutterLayer.$lines;
+
+        // Set focus to the gutter div.
+        editor.renderer.$gutter.focus();
+        assert.equal(document.activeElement, editor.renderer.$gutter);
+
+        // Focus on the fold widget nearest to the cursor.
+        user.type("Enter");
+
+        await lang.sleep(20);
+        assert.equal(lines.cells[6].row, 6);
+        assert.equal(document.activeElement, lines.cells[6].element.childNodes[1]);
+
+        done();
+    },
+    "test: keyboard code folding: cursor inside a fold" : async function(done) {
+        var editor = this.editor;
+        var value = "x {" + "\n".repeat(5) + "}\n";
+        value = value.repeat(5);
+        editor.session.setMode(new Mode());
+        editor.setValue(value, -1);
+        editor.setOption("enableKeyboardAccessibility", true);
+        editor.setHighlightGutterLine(false);
+
+        // Fold the second block, leaving the cursor on its last row.
+        editor.session.$toggleFoldWidget(6, {});
+        editor.moveCursorTo(11, 1);
+        editor.renderer.$loop._flush();
+
+        var lines = editor.renderer.$gutterLayer.$lines;
+
+        // Set focus to the gutter div.
+        editor.renderer.$gutter.focus();
+        assert.equal(document.activeElement, editor.renderer.$gutter);
+
+        // Focus on the fold widget of the row the fold is displayed on.
+        user.type("Enter");
+
+        await lang.sleep(20);
+        assert.equal(lines.cells[6].row, 6);
+        assert.equal(lines.cells[7].row, 12);
+        assert.equal(document.activeElement, lines.cells[6].element.childNodes[1]);
+
+        done();
+    },
     "test: keyboard annotation: basic functionality" : async function(done) {
         var editor = this.editor;
         var value = "x {" + "\n".repeat(50) + "}\n";
