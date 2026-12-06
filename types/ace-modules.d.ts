@@ -3232,7 +3232,7 @@ declare module "ace-code/src/autocomplete/inline_screenreader" {
      */
     export class AceInlineScreenReader {
         /**
-         * Creates the off-screen div in which the ghost text content in redered and which the screen reader reads.
+         * Creates the off-screen div in which the ghost text content in rendered and which the screen reader reads.
          */
         constructor(editor: import("ace-code/src/editor").Editor);
         editor: import("ace-code/src/editor").Editor;
@@ -3279,7 +3279,7 @@ declare module "ace-code/src/autocomplete/util" {
 declare module "ace-code/src/autocomplete" {
     /**
      * This object controls the autocompletion components and their lifecycle.
-     * There is an autocompletion popup, an optional inline ghost text renderer and a docuent tooltip popup inside.
+     * There is an autocompletion popup, an optional inline ghost text renderer and a document tooltip popup inside.
      */
     export class Autocomplete {
         static get completionsForLoading(): {
@@ -3418,7 +3418,7 @@ declare module "ace-code/src/autocomplete" {
         completers: import("ace-code").Ace.Completer[];
         /**
          * This is the entry point to the class, it gathers, then provides the completions asynchronously via callback.
-         * The callback function may be called multiple times, the last invokation is marked with a `finished` flag
+         * The callback function may be called multiple times, the last invocation is marked with a `finished` flag
          */
         provideCompletions(editor: Editor, options: CompletionProviderOptions, callback: (err: Error | undefined, completions: FilteredList | [
         ], finished: boolean) => void): void;
