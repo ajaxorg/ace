@@ -65,7 +65,7 @@ var destroyCompleter = function(e, editor) {
 
 /**
  * This object controls the autocompletion components and their lifecycle.
- * There is an autocompletion popup, an optional inline ghost text renderer and a docuent tooltip popup inside.
+ * There is an autocompletion popup, an optional inline ghost text renderer and a document tooltip popup inside.
  */
 class Autocomplete {
     constructor() {
@@ -968,7 +968,7 @@ class CompletionProvider {
 
     /**
      * This is the entry point to the class, it gathers, then provides the completions asynchronously via callback.
-     * The callback function may be called multiple times, the last invokation is marked with a `finished` flag
+     * The callback function may be called multiple times, the last invocation is marked with a `finished` flag
      * @param {Editor} editor
      * @param {CompletionProviderOptions} options
      * @param {(err: Error | undefined, completions: FilteredList | [], finished: boolean) => void} callback

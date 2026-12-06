@@ -1,5 +1,5 @@
 /**
- * Simple node.js server, which generates the synax highlighted version of itself 
+ * Simple node.js server, which generates the syntax highlighted version of itself 
  * using the Ace modes and themes on the server and serving a static web page.
  */
 
