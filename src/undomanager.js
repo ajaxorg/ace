@@ -289,7 +289,8 @@ class UndoManager {
     toJSON() {
         return {
             $redoStack: this.$redoStack,
-            $undoStack: this.$undoStack
+            $undoStack: this.$undoStack,
+            mark: this.mark
         };
     }
 
@@ -306,6 +307,17 @@ class UndoManager {
         if (!json) return;
         this.$undoStack = json.$undoStack || [];
         this.$redoStack = json.$redoStack || [];
+        if (json.mark != null)
+            this.mark = /**@type{number}*/(json.mark);
+        // new deltas must not reuse the ids of the restored ones
+        var maxRev = Math.max(this.$maxRev, this.mark);
+        this.$undoStack.concat(this.$redoStack).forEach(function(deltaSet) {
+            var id = deltaSet[0] && deltaSet[0].id;
+            if (id > maxRev)
+                maxRev = id;
+        });
+        this.$maxRev = maxRev;
+        this.$syncRev();
     }
 
 

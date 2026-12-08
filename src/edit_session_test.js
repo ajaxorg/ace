@@ -1252,6 +1252,57 @@ module.exports = {
         assert.equal(session.getValue(), "xHello world!");
     },
 
+    "test: JSON serialization preserves the clean state of the undo manager": function() {
+        var session = new EditSession(["Hello"]);
+        session.setUndoManager(new UndoManager());
+
+        insert(0, 5, " world", session);
+        session.getUndoManager().markClean();
+        insert(0, 11, "!", session);
+        insert(0, 12, "?", session);
+        session.getUndoManager().undo(session);
+        assert.equal(session.getValue(), "Hello world!");
+        assert.notOk(session.getUndoManager().isClean());
+
+        session = EditSession.fromJSON(JSON.stringify(session));
+        var undoManager = session.getUndoManager();
+        assert.equal(session.getValue(), "Hello world!");
+        assert.notOk(undoManager.isClean());
+
+        undoManager.undo(session);
+        assert.equal(session.getValue(), "Hello world");
+        assert.ok(undoManager.isClean());
+
+        undoManager.redo(session);
+        undoManager.redo(session);
+        assert.equal(session.getValue(), "Hello world!?");
+        assert.notOk(undoManager.isClean());
+    },
+
+    "test: edits after JSON deserialization do not reuse undo revisions": function() {
+        var session = new EditSession(["a"]);
+        session.setUndoManager(new UndoManager());
+        insert(0, 1, "b", session);
+        insert(0, 2, "c", session);
+
+        session = EditSession.fromJSON(JSON.stringify(session));
+        var undoManager = session.getUndoManager();
+        insert(0, 3, "d", session);
+        undoManager.markClean();
+        assert.equal(session.getValue(), "abcd");
+
+        undoManager.undo(session);
+        assert.notOk(undoManager.isClean());
+        undoManager.undo(session);
+        assert.equal(session.getValue(), "ab");
+        assert.notOk(undoManager.isClean());
+
+        undoManager.redo(session);
+        undoManager.redo(session);
+        assert.equal(session.getValue(), "abcd");
+        assert.ok(undoManager.isClean());
+    },
+
     "test: operation handling : when session it not attached to an editor": async function(done) {
         const session = new EditSession("Hello world!");
         const beforeEndOperationSpy = [];
