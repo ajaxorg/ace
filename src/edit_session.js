@@ -339,12 +339,7 @@ class EditSession {
         const undoManager = new UndoManager();
         // history may be empty, e.g. serialized from a session that used
         // the default no-op undo manager
-        if (session.history) {
-            undoManager.$undoStack = session.history.$undoStack || [];
-            undoManager.$redoStack = session.history.$redoStack || [];
-            undoManager.mark = session.history.mark || 0;
-            undoManager.$rev = session.history.rev || 0;
-        }
+        undoManager.fromJSON(session.history);
 
         const editSession = new EditSession(session.value);
         session.folds.forEach(function(fold) {
