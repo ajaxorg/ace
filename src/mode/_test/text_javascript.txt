@@ -188,3 +188,9 @@ async (param1, param2, ...paramN) => {
 1.0_1322323_33
 1.
 0.4_3223_32
+
+//regexp and JSX as the first argument of a function call
+assert(/x/.test(s));
+fn(/'/);
+render(<Button>ok</Button>);
+a(b) / c / d;

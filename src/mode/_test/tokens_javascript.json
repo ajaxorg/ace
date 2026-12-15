@@ -1501,4 +1501,55 @@
 ],[
    "no_regex",
   ["constant.numeric","0.4_3223_32"]
+],[
+   "no_regex"
+],[
+   "no_regex",
+  ["comment","//regexp and JSX as the first argument of a function call"]
+],[
+   "start",
+  ["identifier","assert"],
+  ["paren.lparen","("],
+  ["string.regexp","/x/"],
+  ["punctuation.operator","."],
+  ["support.function","test"],
+  ["paren.lparen","("],
+  ["identifier","s"],
+  ["paren.rparen","))"],
+  ["punctuation.operator",";"]
+],[
+   "start",
+  ["identifier","fn"],
+  ["paren.lparen","("],
+  ["string.regexp","/'/"],
+  ["paren.rparen",")"],
+  ["punctuation.operator",";"]
+],[
+   "start",
+  ["identifier","render"],
+  ["paren.lparen","("],
+  ["meta.tag.punctuation.tag-open.xml","<"],
+  ["meta.tag.tag-name.xml","Button"],
+  ["meta.tag.punctuation.tag-close.xml",">"],
+  ["string.xml","ok"],
+  ["meta.tag.punctuation.end-tag-open.xml","</"],
+  ["meta.tag.tag-name.xml","Button"],
+  ["meta.tag.punctuation.tag-close.xml",">"],
+  ["paren.rparen",")"],
+  ["punctuation.operator",";"]
+],[
+   "start",
+  ["identifier","a"],
+  ["paren.lparen","("],
+  ["identifier","b"],
+  ["paren.rparen",")"],
+  ["text"," "],
+  ["keyword.operator","/"],
+  ["text"," "],
+  ["identifier","c"],
+  ["text"," "],
+  ["keyword.operator","/"],
+  ["text"," "],
+  ["identifier","d"],
+  ["punctuation.operator",";"]
 ]]
