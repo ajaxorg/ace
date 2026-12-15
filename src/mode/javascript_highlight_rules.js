@@ -57,7 +57,8 @@ var JavaScriptHighlightRules = function(options) {
 
     var functionCallStartRule = { //just simple function call
         token: ["identifier", "text", "paren.lparen"],
-        regex: "(\\b(?!" + Object.values(keywords).join("|") + "\\b)" + identifierRe + ")(\\s*)(\\()"
+        regex: "(\\b(?!" + Object.values(keywords).join("|") + "\\b)" + identifierRe + ")(\\s*)(\\()",
+        next: "start"
     };
 
     this.$rules = {
