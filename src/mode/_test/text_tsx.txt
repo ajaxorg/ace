@@ -1,0 +1,13 @@
+var mode = <div> 
+    Typescript + <b> JSX </b> 
+</div>;
+
+//generic arrow functions are not JSX tags
+const f = <P,>(p: P) => p; const t = 1;
+const g = <T extends object>(p: T) => p; const t2 = 1;
+const h = <T, U>(a: T, b: U) => a;
+
+//JSX elements, including an attribute named extends
+var a = <T>text</T>;
+var b = <Comp prop={x} />;
+var c = <Foo extends />;
