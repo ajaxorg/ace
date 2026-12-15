@@ -454,6 +454,8 @@ oop.inherits(JavaScriptHighlightRules, TextHighlightRules);
 
 function JSX() {
     var tagRegex = identifierRe.replace("\\d", "\\d\\-");
+    // <T,>() => {} and <T extends U>() => {} start generic arrow functions in tsx, not tags
+    var typeParametersRe = identifierRe + "(?:\\s*,|\\s+extends\\b(?!\\s*[=>/]))";
     var jsxTag = {
         onMatch : function(val, state, stack) {
             var offset = val.charAt(1) == "/" ? 2 : 1;
@@ -480,7 +482,7 @@ function JSX() {
                 value: val.substr(offset)
             }];
         },
-        regex : "</?(?:" + tagRegex + "|(?=>))",
+        regex : "</?(?:(?!" + typeParametersRe + ")" + tagRegex + "|(?=>))",
         next: "jsxAttributes",
         nextState: "jsx"
     };
