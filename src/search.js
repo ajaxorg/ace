@@ -270,7 +270,7 @@ class Search {
         replacement = input.replace(re, replacement);
         if (options.preserveCase) {
             replacement = replacement.split("");
-            for (var i = Math.min(input.length, input.length); i--; ) {
+            for (var i = Math.min(input.length, replacement.length); i--; ) {
                 var ch = input[i];
                 if (ch && ch.toLowerCase() != ch)
                     replacement[i] = replacement[i].toUpperCase();
