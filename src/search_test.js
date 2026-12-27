@@ -633,6 +633,18 @@ module.exports = {
         assert.position(ranges[2].end, 2, 7);
     },
 
+    "test: replace preserving case with a shorter or longer string" : function() {
+        var search = new Search().set({
+            needle: "hello",
+            preserveCase: true
+        });
+
+        assert.equal(search.replace("Hello", "hi"), "Hi");
+        assert.equal(search.replace("HELLO", "hi"), "HI");
+        assert.equal(search.replace("HELLO", "goodbye"), "GOODBye");
+        assert.equal(search.replace("Hello", ""), "");
+    },
+
     "test: find all line breaks (\\r\\n, \\n) using regular expression" : function() {
         var session = new EditSession('\nfunction foo(items, nada) {\n    for (var i=0; i<items.length; i++) {\n        alert(items[i] + "juhu\\n");\n    }\t/* Real Tab */\n\n\n\n\n}\n\n\n// test search/replace line break with regexp\r\n\r\n\t\t\t\t\n');
 
