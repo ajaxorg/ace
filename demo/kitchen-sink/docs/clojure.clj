@@ -21,3 +21,7 @@
 (print (re-matches #"abc(.*)
             (r)" "abcxyz
             r") )
+
+(def quotes [\" \'])
+(def brackets {\( \) \[ \]}) ; characters
+(def separators #{\; \, \newline \u0041 \a})
