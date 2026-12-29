@@ -197,4 +197,71 @@
   ["text"," "],
   ["identifier","acc"],
   ["paren.rparen","))"]
+],[
+   "start"
+],[
+   "start",
+  ["comment","(* a comment (* in a comment *) *)"],
+  ["text"," "],
+  ["keyword","let"],
+  ["text"," "],
+  ["support.function","one"],
+  ["text"," "],
+  ["keyword.operator","="],
+  ["text"," "],
+  ["constant.numeric","1"]
+],[
+   "start",
+  ["keyword","let"],
+  ["text"," "],
+  ["identifier","two"],
+  ["text"," "],
+  ["keyword.operator","="],
+  ["text"," "],
+  ["comment","(* \"*)\" *)"],
+  ["text"," "],
+  ["constant.numeric","2"],
+  ["text"," "],
+  ["comment","(* it's '\"' *)"],
+  ["text"," "],
+  ["keyword.operator","+"],
+  ["text"," "],
+  ["constant.numeric","0"]
+],[
+   "qstring",
+  ["keyword","let"],
+  ["text"," "],
+  ["identifier","text"],
+  ["text"," "],
+  ["keyword.operator","="],
+  ["text"," "],
+  ["string","\"a string \\\"with\\\""]
+],[
+   "start",
+  ["string","  two lines\""],
+  ["text"," "],
+  ["keyword.operator","^"],
+  ["text"," "],
+  ["string","\"and more\""]
+],[
+   "start",
+  ["keyword","let"],
+  ["text"," "],
+  ["identifier","product"],
+  ["text"," "],
+  ["keyword.operator","="],
+  ["text"," "],
+  ["support.function","List"],
+  ["text","."],
+  ["support.function","fold_left"],
+  ["text"," "],
+  ["paren.lparen","("],
+  ["text"," "],
+  ["keyword.operator","*"],
+  ["text"," "],
+  ["paren.rparen",")"],
+  ["text"," "],
+  ["constant.numeric","1"]
+],[
+   "start"
 ]]
