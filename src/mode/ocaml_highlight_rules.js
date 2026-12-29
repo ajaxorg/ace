@@ -222,12 +222,8 @@ var OcamlHighlightRules = function() {
         "start" : [
             {
                 token : "comment",
-                regex : '\\(\\*.*?\\*\\)\\s*?$'
-            },
-            {
-                token : "comment",
-                regex : '\\(\\*.*',
-                next : "comment"
+                regex : '\\(\\*',
+                push : "comment"
             },
             {
                 token : "string", // single line
@@ -277,9 +273,18 @@ var OcamlHighlightRules = function() {
         ],
         "comment" : [
             {
+                token : "comment", // nested comment
+                regex : '\\(\\*',
+                push : "comment"
+            },
+            {
                 token : "comment", // closing comment
                 regex : "\\*\\)",
-                next : "start"
+                next : "pop"
+            },
+            {
+                token : "comment", // comment delimiters don't count in strings
+                regex : '"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\])\''
             },
             {
                 defaultToken : "comment"
@@ -293,10 +298,11 @@ var OcamlHighlightRules = function() {
                 next : "start"
             }, {
                 token : "string",
-                regex : '.+'
+                regex : '(?:\\\\.|[^"\\\\])+|\\\\$'
             }
         ]
     };
+    this.normalizeRules();
 };
 
 oop.inherits(OcamlHighlightRules, TextHighlightRules);

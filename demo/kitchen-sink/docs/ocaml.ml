@@ -16,3 +16,9 @@ let sum_until_first_negative list =
   with_return (fun r ->
     List.fold list ~init:0 ~f:(fun acc x ->
       if x >= 0 then acc + x else r.return acc))
+
+(* a comment (* in a comment *) *) let one = 1
+let two = (* "*)" *) 2 (* it's '"' *) + 0
+let text = "a string \"with\"
+  two lines" ^ "and more"
+let product = List.fold_left ( * ) 1
