@@ -44,15 +44,15 @@ var PythonHighlightRules = function() {
     var strRawPre = "[rR]";
     var strFormatPre = "[fF]";
     var strRawFormatPre = "(?:[rR][fF]|[fF][rR])";
-    var decimalInteger = "(?:(?:[1-9]\\d*)|(?:0))";
-    var octInteger = "(?:0[oO]?[0-7]+)";
-    var hexInteger = "(?:0[xX][\\dA-Fa-f]+)";
-    var binInteger = "(?:0[bB][01]+)";
+    var decimalInteger = "(?:(?:[1-9](?:_?\\d)*)|(?:0(?:_?0)*))";
+    var octInteger = "(?:0[oO]?(?:_?[0-7])+)";
+    var hexInteger = "(?:0[xX](?:_?[\\dA-Fa-f])+)";
+    var binInteger = "(?:0[bB](?:_?[01])+)";
     var integer = "(?:" + decimalInteger + "|" + octInteger + "|" + hexInteger + "|" + binInteger + ")";
 
-    var exponent = "(?:[eE][+-]?\\d+)";
-    var fraction = "(?:\\.\\d+)";
-    var intPart = "(?:\\d+)";
+    var exponent = "(?:[eE][+-]?\\d(?:_?\\d)*)";
+    var fraction = "(?:\\.\\d(?:_?\\d)*)";
+    var intPart = "(?:\\d(?:_?\\d)*)";
     var pointFloat = "(?:(?:" + intPart + "?" + fraction + ")|(?:" + intPart + "\\.))";
     var exponentFloat = "(?:(?:" + pointFloat + "|" + intPart + ")" + exponent + ")";
     var floatNumber = "(?:" + exponentFloat + "|" + pointFloat + ")";
@@ -371,7 +371,7 @@ var PythonHighlightRules = function() {
         }],
         "constants": [{
             token: "constant.numeric", // imaginary
-            regex: "(?:" + floatNumber + "|\\d+)[jJ]\\b"
+            regex: "(?:" + floatNumber + "|" + intPart + ")[jJ]\\b"
         }, {
             token: "constant.numeric", // float
             regex: floatNumber
