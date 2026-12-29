@@ -430,4 +430,51 @@
   ["string","\""]
 ],[
    "start"
+],[
+   "start",
+  ["identifier","numbers"],
+  ["text"," "],
+  ["keyword.operator","="],
+  ["text"," "],
+  ["paren.lparen","["],
+  ["constant.numeric","1_000_000"],
+  ["punctuation",","],
+  ["text"," "],
+  ["constant.numeric","0xFF_FF"],
+  ["punctuation",","],
+  ["text"," "],
+  ["constant.numeric","0b_1010_1010"],
+  ["punctuation",","],
+  ["text"," "],
+  ["constant.numeric","0o7_7"],
+  ["punctuation",","],
+  ["text"," "],
+  ["constant.numeric","1_000.000_1"],
+  ["punctuation",","],
+  ["text"," "],
+  ["constant.numeric","1_0e1_0"],
+  ["punctuation",","],
+  ["text"," "],
+  ["constant.numeric","1_0j"],
+  ["punctuation",","],
+  ["text"," "],
+  ["constant.numeric","0_0"],
+  ["paren.rparen","]"]
+],[
+   "start",
+  ["identifier","names"],
+  ["text"," "],
+  ["keyword.operator","="],
+  ["text"," "],
+  ["paren.lparen","["],
+  ["identifier","_1"],
+  ["punctuation",","],
+  ["text"," "],
+  ["identifier","a_1"],
+  ["punctuation",","],
+  ["text"," "],
+  ["identifier","x1_000"],
+  ["paren.rparen","]"]
+],[
+   "start"
 ]]
