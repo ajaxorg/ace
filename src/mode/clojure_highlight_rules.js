@@ -99,6 +99,9 @@ var ClojureHighlightRules = function() {
                 token : "comment",
                 regex : ";.*$"
             }, {
+                token : "constant.character", // \\a, \\", \\newline, \\u0041
+                regex : "\\\\(?:[a-zA-Z][a-zA-Z0-9]*|\\S)"
+            }, {
                 token : "keyword", //parens
                 regex : "[\\(|\\)]"
             }, {

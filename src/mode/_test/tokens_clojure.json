@@ -186,4 +186,53 @@
   ["keyword",")"],
   ["text"," "],
   ["keyword",")"]
+],[
+   "start"
+],[
+   "start",
+  ["keyword","(def"],
+  ["text"," "],
+  ["identifier","quotes"],
+  ["text"," "],
+  ["keyword","["],
+  ["constant.character","\\\""],
+  ["text"," "],
+  ["constant.character","\\'"],
+  ["keyword","])"]
+],[
+   "start",
+  ["keyword","(def"],
+  ["text"," "],
+  ["identifier","brackets"],
+  ["text"," "],
+  ["keyword","{"],
+  ["constant.character","\\("],
+  ["text"," "],
+  ["constant.character","\\)"],
+  ["text"," "],
+  ["constant.character","\\["],
+  ["text"," "],
+  ["constant.character","\\]"],
+  ["keyword","})"],
+  ["text"," "],
+  ["comment","; characters"]
+],[
+   "start",
+  ["keyword","(def"],
+  ["text"," "],
+  ["identifier","separators"],
+  ["text"," "],
+  ["keyword","#{"],
+  ["constant.character","\\;"],
+  ["text"," "],
+  ["constant.character","\\,"],
+  ["text"," "],
+  ["constant.character","\\newline"],
+  ["text"," "],
+  ["constant.character","\\u0041"],
+  ["text"," "],
+  ["constant.character","\\a"],
+  ["keyword","})"]
+],[
+   "start"
 ]]
