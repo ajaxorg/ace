@@ -215,9 +215,12 @@ var EditSession = require("./edit_session").EditSession;
             if (i == 0 && !this.isBackwards())
                 newRanges = newRanges.reverse();
         }
-        this.toSingleRange();
+        // For one unfolded range, the new ranges are disjoint. Moving the selection on
+        // each intermediate line would merge the growing range list each time.
+        var batch = ranges.length === 1 && !this.session.getFoldsInRange(ranges[0]).length;
+        this.toSingleRange(batch ? newRanges.pop() : undefined);
         for (var i = newRanges.length; i--;)
-            this.addRange(newRanges[i]);
+            this.addRange(newRanges[i], batch && i > 0);
     };
 
     /**

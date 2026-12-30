@@ -324,6 +324,40 @@ module.exports = {
         testSelection(editor, [[2,4,8,7],[0,3,0,4],[0,0,0,1]]);
     },
     
+    "test splitIntoLines skips intermediate selection changes": function() {
+        [false, true].forEach(function(backwards) {
+            var session = new EditSession("abc\n".repeat(20));
+            var editor = new Editor(new MockRenderer(), session);
+            var selection = editor.selection;
+            selection.setSelectionRange(new Range(0, 1, 19, 2), backwards);
+            var changes = 0;
+            selection.on("changeSelection", function() { changes++; });
+
+            editor.execCommand("splitSelectionIntoLines");
+
+            var ranges = selection.getAllRanges();
+            assert.equal(ranges.length, 20);
+            assert.range(ranges[0], 0, 1, 0, 3);
+            assert.range(ranges[19], 19, 0, 19, 2);
+            assert.position(editor.getCursorPosition(), backwards ? 0 : 19, backwards ? 3 : 2);
+            assert.ok(changes <= 2);
+        });
+    },
+
+    "test splitIntoLines keeps a folded line together": function() {
+        var session = new EditSession(["abc", "def", "ghi", "jkl"]);
+        var editor = new Editor(new MockRenderer(), session);
+        session.addFold("...", new Range(0, 0, 1, 2));
+        editor.selection.setSelectionRange(new Range(0, 0, 3, 3));
+
+        editor.execCommand("splitSelectionIntoLines");
+
+        var ranges = editor.selection.getAllRanges();
+        assert.equal(ranges.length, 3);
+        assert.range(ranges[0], 0, 0, 1, 3);
+        assert.position(editor.getCursorPosition(), 3, 3);
+    },
+
     "test splitIntoLines": function() {
         var session = new EditSession(["l1", "l2", "l3"]);
         var selection = session.selection;
