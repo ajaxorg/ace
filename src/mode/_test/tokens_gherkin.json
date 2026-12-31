@@ -122,6 +122,89 @@
 ],[
    "start",
   ["text","  "],
+  ["keyword","Rule:"],
+  ["text"," Coffee is served only after payment"]
+],[
+   "start"
+],[
+   "start",
+  ["text","    "],
+  ["keyword","Example:"],
+  ["text"," No money deposited"]
+],[
+   "start",
+  ["text","      "],
+  ["keyword","Given"],
+  ["text"," I have not deposited any money"]
+],[
+   "start",
+  ["text","      "],
+  ["keyword","When"],
+  ["text"," I press the coffee button"]
+],[
+   "start",
+  ["text","      "],
+  ["keyword","Then"],
+  ["text"," no coffee is served"]
+],[
+   "start"
+],[
+   "start",
+  ["text","    "],
+  ["keyword","Scenario Template:"],
+  ["text"," Pay for coffee"]
+],[
+   "start",
+  ["text","      "],
+  ["keyword","Given"],
+  ["text"," I have deposited "],
+  ["comment","<amount>"]
+],[
+   "start",
+  ["text","      "],
+  ["keyword","When"],
+  ["text"," I press the coffee button"]
+],[
+   "start",
+  ["text","      "],
+  ["keyword","Then"],
+  ["text"," I should get "],
+  ["comment","<result>"]
+],[
+   "start"
+],[
+   "start",
+  ["text","      "],
+  ["keyword","Scenarios:"]
+],[
+   "start",
+  ["text","        "],
+  ["comment","|"],
+  ["string"," amount "],
+  ["comment","|"],
+  ["string"," result  "],
+  ["comment","|"]
+],[
+   "start",
+  ["text","        "],
+  ["comment","|"],
+  ["string"," 1      "],
+  ["comment","|"],
+  ["string"," coffee  "],
+  ["comment","|"]
+],[
+   "start",
+  ["text","        "],
+  ["comment","|"],
+  ["string"," 0      "],
+  ["comment","|"],
+  ["string"," nothing "],
+  ["comment","|"]
+],[
+   "start"
+],[
+   "start",
+  ["text","  "],
   ["comment","# this a comment"]
 ],[
    "start",

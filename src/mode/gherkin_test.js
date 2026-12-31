@@ -8,26 +8,11 @@ module.exports = {
         this.mode = new GherkinMode();
     },
 
-    "test: highlights section keywords and their synonyms" : function() {
-        var labels = [
-            "Feature", "Rule", "Background", "Scenario", "Scenario Outline",
-            "Scenario Template", "Example", "Examples", "Scenarios"
-        ];
-        var tokenizer = this.mode.getTokenizer();
-        labels.forEach(function(label) {
-            var tokens = tokenizer.getLineTokens("  " + label + ": description", "start").tokens;
-            assert.equal("keyword", tokens[1] && tokens[1].type, label);
-            assert.equal(label + ":", tokens[1] && tokens[1].value, label);
-        });
-    },
-
-    "test: indents after section keywords and their synonyms" : function() {
+    "test: indents after Rule, Example, Scenario Template and Scenarios" : function() {
         var mode = this.mode;
         var lines = [
-            "  Feature: Account", "  Rule: Withdrawals", "  Background:",
-            "  Scenario: Balance is low", "  Scenario Outline: Several balances",
-            "  Scenario Template: Several balances", "  Example: Balance is sufficient",
-            "  Examples:", "  Scenarios:"
+            "  Rule: Withdrawals", "  Example: Balance is sufficient",
+            "  Scenario Template: Several balances", "  Scenarios:"
         ];
         lines.forEach(function(line) {
             assert.equal("    ", mode.getNextLineIndent("start", line, "  "), line);

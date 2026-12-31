@@ -20,6 +20,23 @@ Feature: Serve coffee
     When I press the coffee button
     Then I should be served a "coffee"
     
+  Rule: Coffee is served only after payment
+
+    Example: No money deposited
+      Given I have not deposited any money
+      When I press the coffee button
+      Then no coffee is served
+
+    Scenario Template: Pay for coffee
+      Given I have deposited <amount>
+      When I press the coffee button
+      Then I should get <result>
+
+      Scenarios:
+        | amount | result  |
+        | 1      | coffee  |
+        | 0      | nothing |
+
   # this a comment
   
   """
