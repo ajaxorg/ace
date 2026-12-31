@@ -5,7 +5,7 @@ var stringEscape =  "\\\\(x[0-9A-Fa-f]{2}|[0-7]{3}|[\\\\abfnrtv'\"]|U[0-9A-Fa-f]
 var GherkinHighlightRules = function() {
     var languages = [{
         name: "en",
-        labels: "Feature|Background|Scenario(?: Outline)?|Examples",
+        labels: "Feature|Rule|Background|Scenario(?: Outline| Template)?|Scenarios|Examples?",
         keywords: "Given|When|Then|And|But"
     }
     /* TODO find a way to enable this when first line in the file is # language: pl
