@@ -29,9 +29,9 @@ oop.inherits(Mode, TextMode);
         
 
         if (state == "start") {
-            if (line.match("Scenario:|Feature:|Scenario Outline:|Background:")) {
+            if (line.match("Scenario:|Feature:|Rule:|Scenario(?: Outline| Template)?:|Example:|Background:")) {
                 indent += space2;
-            } else if(line.match("(Given|Then).+(:)$|Examples:")) {
+            } else if(line.match("(Given|Then).+(:)$|Examples:|Scenarios:")) {
                 indent += space2;
             } else if(line.match("\\*.+")) {
                 indent += "* ";
