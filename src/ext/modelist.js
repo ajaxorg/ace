@@ -87,6 +87,7 @@ var supportedModes = {
     Basic:       ["bas|bak"],
     BatchFile:   ["bat|cmd"],
     BibTeX:      ["bib"],
+    Blood:       ["blood"],
     C_Cpp:       ["cpp|c|cc|cxx|h|hh|hpp|ino"],
     C9Search:    ["c9search_results"],
     Cedar:       ["cedar"],
