@@ -1,0 +1,48 @@
+#!/usr/bin/env blood
+namespace shop.r#test
+
+/// One line of a cart.
+@derive(std.Json, std.Show)
+pub struct Item {
+    name: str
+    price: f64
+    r#type: Option<u8>
+}
+
+// Every way to pay.
+enum Payment { Cash, Card(u64) }
+
+pub enum CartError { TooMany { count: u64 } }
+
+const LIMIT: u64 = 1_000
+const MASK: u32 = 0xff_ffu32
+
+priv fn Item.total(item: Item, mut log: Vec<str>, count: u64 = 1) -> f64 fails { CartError } {
+    if count == 0 || count >= LIMIT { fail CartError.TooMany { count: count } }
+    for i in 0..count { log.push("${i + 1}: ${item.name} costs $$${item.price}") }
+    match item.r#type {
+        .Some(x) => x.to_f64() * 2.5e-3f64,
+        .None => -item.price,
+    }
+}
+
+fn twice(n: u64) -> u64 needs { std.tasks.Tasks } {
+    scope { fork { n * 2 }.join_ok() }
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    let bits = [0b1010u8, 0o17]
+    let item = Item { name: "tea\t\u{2615}", price: 3.0, r#type: .None }
+    let raw = r#"C:\new "folder" $x"#
+    let name = "Ada"
+    let bytes = b"\x00ab"
+    let letter: u32 = '\n'
+    let note = """
+        Dear $name,
+        ${if item.r#type is .Some(p) { "a }" } else { "b" }}
+        """
+    if true && !false { return 0 }
+    1
+}
+
+test "adds up" (seed: u64) { assert LIMIT == 1000 }

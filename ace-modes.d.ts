@@ -174,6 +174,14 @@ declare module "ace-code/src/mode/bibtex" {
     export const Mode: new () => import("ace-code").Ace.SyntaxMode;
 }
 
+declare module "ace-code/src/mode/blood_highlight_rules" {
+    export const BloodHighlightRules: new () => import("ace-code").Ace.HighlightRules;
+}
+
+declare module "ace-code/src/mode/blood" {
+    export const Mode: new () => import("ace-code").Ace.SyntaxMode;
+}
+
 declare module "ace-code/src/mode/c_cpp_highlight_rules" {
     export const cFunctions: string;
     export const c_cppHighlightRules: new () => import("ace-code").Ace.HighlightRules;
